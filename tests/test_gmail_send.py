@@ -125,6 +125,28 @@ class GmailSendTests(unittest.TestCase):
         self.assertEqual(json.loads(err)["code"], "smtp_auth")
         self.assertNotIn(PASSWORD, out + err)
 
+    def test_login_disconnect_is_auth_error_not_send_error(self):
+        # Gmail drops the connection during login on some invalid-credential
+        # attempts (verified live 2026-12-14) instead of replying 535.
+        config = write_config(self.dir)
+        with mock.patch("tools.gmail_send.smtplib.SMTP") as smtp_cls:
+            smtp_cls.return_value.login.side_effect = smtplib.SMTPServerDisconnected(
+                "Connection unexpectedly closed"
+            )
+            code, out, err = self.run_main(
+                [
+                    "--to", "a@b.com",
+                    "--subject", "s",
+                    "--body-file", str(write_body(self.dir)),
+                ],
+                config_path=config,
+            )
+        self.assertEqual(code, 1)
+        payload = json.loads(err)
+        self.assertEqual(payload["code"], "smtp_auth")
+        self.assertNotIn(PASSWORD, out + err)
+        smtp_cls.return_value.send_message.assert_not_called()
+
     @mock.patch("tools.gmail_send.smtplib.SMTP")
     def test_test_flag_sends_to_config_address(self, smtp_cls):
         config = write_config(self.dir, email="self@gmail.com")

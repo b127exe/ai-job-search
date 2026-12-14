@@ -133,10 +133,20 @@ def main(argv: list[str] | None = None, config_path: Path | None = None) -> int:
         return _fail("smtp_send", f"cannot connect to {SMTP_HOST}: {exc}")
     try:
         server.starttls()
+    except (smtplib.SMTPException, OSError) as exc:
+        return _fail("smtp_send", f"STARTTLS failed: {exc}")
+    try:
         server.login(config["email"], config["app_password"])
-        server.send_message(msg)
     except smtplib.SMTPAuthenticationError:
         return _fail("smtp_auth", "Gmail rejected the credentials (check the app password)")
+    except smtplib.SMTPServerDisconnected:
+        # Live-verified 2026-12-14: Gmail drops the connection during login on
+        # some invalid-credential attempts instead of replying 535.
+        return _fail("smtp_auth", "Gmail dropped the connection during login (check the app password)")
+    except (smtplib.SMTPException, OSError) as exc:
+        return _fail("smtp_send", f"login failed: {exc}")
+    try:
+        server.send_message(msg)
     except (smtplib.SMTPException, OSError) as exc:
         return _fail("smtp_send", f"send failed: {exc}")
     finally:
