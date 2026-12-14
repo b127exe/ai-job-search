@@ -4,7 +4,7 @@
 
 ## Installed portal CLIs (primary for `/scrape`)
 
-`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. For this profile the primary CLIs are `linkedin-search` and `freehire-search` (country-agnostic, remote-friendly). The Danish demos (jobindex, jobbank, jobdanmark, jobnet) are installed but not relevant to this market - skip them unless explicitly asked.
+`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. For this profile the primary CLI is `freehire-search` (country-agnostic, remote-friendly); `linkedin-search` is **disabled 2026-12-14 at the user's request** (so `/scrape` skips it) and `/indeed` is the primary source overall. The Danish demos (jobindex, jobbank, jobdanmark, jobnet) are installed but not relevant to this market - skip them unless explicitly asked.
 
 The `site:` query templates below are the **WebSearch fallback** - for portals without a CLI, company career pages, or when a CLI fails.
 
@@ -29,7 +29,7 @@ These match your strongest and most desired career direction.
 ```
 site:indeed.com/jobs "Full Stack Developer" Karachi
 site:indeed.com "Full Stack Developer" remote
-site:linkedin.com/jobs "Full Stack Engineer" Pakistan
+site:indeed.com "Full Stack Engineer" Pakistan
 "Full Stack Developer" "Next.js" remote jobs
 site:indeed.com "full stack developer" AI remote
 ```
@@ -39,9 +39,9 @@ site:indeed.com "full stack developer" AI remote
 Your stated objective - AI-powered agentic solutions - plus the CV's Python/ML exposure.
 
 ```
-site:linkedin.com/jobs "AI Engineer" remote
+site:indeed.com "AI Engineer" remote
 "LLM application developer" OR "AI applications engineer" remote Pakistan
-site:linkedin.com/jobs "Python Developer" AI
+site:indeed.com "Python Developer" AI
 ```
 
 ### Priority 3: Adjacent roles
@@ -49,7 +49,7 @@ site:linkedin.com/jobs "Python Developer" AI
 Backend and Laravel/PHP roles where your depth is largest.
 
 ```
-site:linkedin.com/jobs "Backend Developer" Laravel remote
+site:indeed.com "Backend Developer" Laravel remote
 site:indeed.com "backend engineer" Python Pakistan
 "Node.js developer" OR "React developer" remote Pakistan
 ```
@@ -59,7 +59,7 @@ site:indeed.com "backend engineer" Python Pakistan
 Wider net for general technical roles.
 
 ```
-site:linkedin.com/jobs software engineer remote Pakistan
+site:indeed.com "software engineer" Pakistan
 site:rozee.pk developer Karachi
 "software engineer" "React" "Python" Pakistan
 ```
