@@ -4,51 +4,54 @@ framework_version: 1.0.0
 
 # Behavioral Profile
 
-<!-- SETUP: This file is populated by running /setup -->
-<!-- You can use results from PI, DISC, Myers-Briggs, StrengthsFinder, or a self-assessment -->
+<!-- Populated by /setup. Inferred from CV - no formal assessment (PI/DISC/MBTI) on file. -->
+<!-- [Inferred from CV - review before relying on this] -->
 
 ## Overview
-[YOUR_NAME]'s behavioral assessment identifies them as a **[PROFILE_TYPE]** pattern. [1-2 SENTENCE_SUMMARY].
+*[Inferred from CV - review before relying on this]* Bilal presents as a **collaborative builder** pattern: an engineer who does his best work embedded in agile teams, shipping full features from requirements through delivery, and who points to measurable performance outcomes (40% DB performance, 35% faster responses, 25% faster bug resolution) as evidence of impact.
 
 ## Core Behavioral Drives
 
+*[Inferred from CV - no formal assessment on file. Replace with real PI/DISC/MBTI results if available.]*
+
 | Drive | Level | Meaning |
 |-------|-------|---------|
-| [DRIVE_1] | [LEVEL] | [DESCRIPTION] |
-| [DRIVE_2] | [LEVEL] | [DESCRIPTION] |
-| [DRIVE_3] | [LEVEL] | [DESCRIPTION] |
-| [DRIVE_4] | [LEVEL] | [DESCRIPTION] |
+| Achievement | High | Claims are consistently quantified (40%, 35%, 25%) |
+| Collaboration | High | Code reviews, cross-functional agile teams, mentorship by senior devs |
+| Learning | Medium-High | Intern-to-engineer progression in 2 years; "learned industry-standard practices" |
+| Autonomy | Medium | Works remote independently, but describes working "under senior developer guidance" |
 
 ## Strongest Behaviors
-- **[BEHAVIOR_1]:** [DESCRIPTION]
-- **[BEHAVIOR_2]:** [DESCRIPTION]
-- **[BEHAVIOR_3]:** [DESCRIPTION]
+- **Quantified impact:** frames every contribution with a measurable outcome
+- **Team delivery:** planning, development, testing, and delivery in cross-functional agile teams
+- **Code quality practices:** led code reviews, participated in reviews, TDD exposure
 
 ## How You Work Best
-- [ENVIRONMENT_PREFERENCE_1]
-- [ENVIRONMENT_PREFERENCE_2]
-- [ENVIRONMENT_PREFERENCE_3]
+- Agile sprints with clear ownership of features
+- Remote-friendly teams with async communication
+- Greenfield/build work over pure maintenance
 
 ## Growth Areas (frame positively in applications)
-- **[AREA_1]:** [HOW_TO_FRAME_IT_POSITIVELY]
-- **[AREA_2]:** [HOW_TO_FRAME_IT_POSITIVELY]
+- **Depth in production ML systems:** CV shows project-level TensorFlow/PyTorch/CV - frame as "applied ML in projects, growing toward production ML pipelines"
+- **Formal seniority:** ~3 years total experience - frame as "fast progression from intern to owning architecture decisions"
 
 ## Mapping to Job Posting Language
 
 When a job posting mentions these keywords, it's a **strong behavioral fit**:
-- [KEYWORD_OR_PHRASE_THAT_MATCHES_YOUR_STYLE]
-- [ANOTHER_KEYWORD]
+- "cross-functional agile team", "code reviews", "own end-to-end"
+- "performance optimization", "measurable impact"
+- "fast-paced startup", "ship quickly"
 
 When a job posting mentions these, flag as **potential friction** (not deal-breaker):
-- [KEYWORD_OR_PHRASE_THAT_MIGHT_CLASH]
-- [ANOTHER_KEYWORD]
+- "strict hierarchical process", "heavy documentation burden"
+- "on-call 24/7 rotation" (flag, discuss with user)
 
 ## Management Style Preferences
-- [WHAT_MANAGEMENT_STYLE_WORKS_FOR_YOU]
-- [WHAT_DOESN'T_WORK]
+- Works best with supportive senior/lead developers who review code and give feedback
+- Responds to clear goals and sprint structure
 
 ## Using This in Applications
-- **Cover letters:** [HOW_TO_WEAVE_IN_BEHAVIORAL_STRENGTHS]
-- **CV:** [WHAT_TO_EMPHASIZE]
-- **Interviews:** [WHAT_STAR_EXAMPLES_TO_USE]
-- **Don't overstate:** [WHAT_NOT_TO_CLAIM]
+- **Cover letters:** weave in collaborative delivery + measurable outcomes ("reduced issue resolution time by 25%")
+- **CV:** keep quantified bullets; emphasize code review leadership
+- **Interviews:** use the ERP performance optimization and Laravel scale STAR examples
+- **Don't overstate:** do not claim formal leadership of large teams - he led code reviews, not the team

@@ -44,9 +44,9 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:** JavaScript/TypeScript (React, Next.js, Node, Nest.js), Python (Flask, FastAPI), PHP/Laravel, RESTful API design, MySQL, Git/Agile, ERP/POS enterprise systems
+**Moderate match areas:** Docker, AWS (S3), CI/CD (GitHub Actions), GraphQL, C#/.NET, Dart, MongoDB/PostgreSQL, TensorFlow/PyTorch (project-level)
+**Weak match areas:** production MLOps/LLM engineering, Kubernetes/advanced cloud architecture, Java/Go ecosystems, senior platform/SRE work
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for?
@@ -58,9 +58,9 @@ Does work history align with what they're looking for?
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong:** Full-stack web development, Laravel/PHP backends, ERP/POS and enterprise platforms, REST API integrations, database performance tuning
+**Moderate:** AI/ML application features (CV projects: Presenz facial recognition), travel management, CMS
+**Entry-level:** Data science/ML engineering roles, native mobile, pure DevOps/SRE
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -91,19 +91,19 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+- Build AI-powered agentic solutions that drive innovation and efficiency (stated objective)
+- Grow from full-stack engineer into an AI-leaning senior/engineowner role at a product company
+- Secure a remote international position while based in Karachi, Pakistan
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
-- Non-task factors: leadership style, department culture, company values, degree of autonomy
+- Tasks that energize: building new features end-to-end, AI/LLM integrations, performance optimization, greenfield architecture
+- Tasks that drain: pure maintenance/support work, heavyweight bureaucracy, documentation-only roles
+- Non-task factors: agile culture, code review quality, autonomy, remote-friendly leadership
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- **Security**: currently employed (BuildwithU) - can be selective, but no long runway for unpaid gaps
+- **Flexibility**: remote or Karachi-based only; no relocation; Pakistan timezone overlap matters for async remote
+- **Professional development**: deepen production ML/LLM skills; formal seniority growth
 
 ### 6. Salary Benchmark (Optional)
 

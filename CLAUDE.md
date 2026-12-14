@@ -1,10 +1,9 @@
-# Job Application Assistant for [YOUR_NAME]
+# Job Application Assistant for Bilal Khan
 
-<!-- SETUP: This file is populated by running /setup -->
-<!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
+<!-- Populated by /setup (Path B: single CV import) from Bilal Khan.pdf -->
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
+This repo is a job application workspace. Claude acts as a career advisor and application assistant for Bilal Khan, helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
 2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
 3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
@@ -13,70 +12,70 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ## Candidate Profile
 
-<!-- This section is auto-populated by /setup. You can also fill it in manually. -->
-
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
-- **Languages:** [YOUR_LANGUAGES]
-- **CV language:** [YOUR_CV_LANGUAGE] <!-- English unless your market expects otherwise; /setup asks -->
-
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+- **Name:** Bilal Khan
+- **Location:** Korangi 2-1/2, Karachi, Pakistan (open to remote international roles; Pakistan-based on-site/hybrid also in scope)
+- **Languages:** English (professional proficiency), Urdu (native)
+- **CV language:** English
+- **Status:** Employed - Full Stack Engineer at BuildwithU (February 2025 - Present)
+- **LinkedIn headline:** "Full-Stack Developer"
 
 ### Education
-<!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **Diploma in Software Engineering** (September 2021 - January 2025) - Aptech Learning Pakistan
+  - Grade: B (Credit)
+  - Topics: frontend, backend, databases, software architecture, version control, agile, software testing
+- **Intermediate in Computer Science** (2019 - 2021)
+  - Foundational coursework in computer science principles, programming fundamentals, software development
+- **Matriculation in Computer Science** (Shaheen Academy) - 77% (Grade A)
 
 ### Professional Experience
-<!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+- **Full Stack Engineer** (February 2025 - Present) - **BuildwithU**
+  - Architected scalable ERP systems (POS, HRM, inventory) and travel management platforms using Python, Laravel, Next.js, and MySQL
+  - Built RESTful APIs, optimized database performance by 40%, implemented RBAC for secure, integrated business operations
+  - Developed responsive UIs with React/Next.js, led code reviews, collaborated on requirements-to-implementation workflows
+- **PHP Developer** (December 2023 - January 2025) - **Winston Marriot Ltd.** (Remote)
+  - Built and scaled Laravel-based backend systems serving thousands of users, integrating AWS (S3) and RESTful APIs for third-party integrations
+  - Optimized application performance (35% faster response) and database queries; enhanced ERP/CMS modules to reduce errors and boost efficiency
+  - Collaborated in agile cross-functional teams across planning, development, testing, and delivery
+- **PHP Developer Intern** (August 2023 - November 2023) - **Digiwised Solutions**
+  - Assisted implementation of new features and enhancements under senior developer guidance
+  - Worked closely with senior developers to resolve bugs, reducing issue resolution time by 25%
+  - Participated in code reviews and learned industry-standard development practices
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+- **Primary:** JavaScript, TypeScript, Python, React.js, Next.js, Node.js, Express.js, Laravel, PHP, Flask, FastAPI, RESTful APIs, MySQL
+- **Secondary:** C#, Dart, Nest.js, GraphQL, MongoDB, PostgreSQL, SQLite, Microsoft SQL Server, Oracle, jQuery, AJAX, CodeIgniter, Laravel Eloquent ORM
+- **Domain:** ERP/POS systems, enterprise application development, travel management platforms, attendance/biometric systems
+- **Software:** Git, GitHub, Bitbucket, GitHub Actions, CI/CD pipelines, Docker, AWS (S3), Agile/Scrum, MVC, TDD
+- **AI/ML:** TensorFlow, PyTorch, Computer Vision, OpenCV (project-level exposure)
 
 ### Certifications
-<!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
+- None on file (Diploma in Software Engineering covers formal training)
 
 ### Publications
-<!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
+- None
 
 ### Awards
-<!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+- None
 
 ### Behavioral Profile
-<!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+- See `.claude/skills/job-application-assistant/02-behavioral-profile.md` (inferred from CV - review before relying on this)
+- **Strengths:** collaborative delivery, performance optimization, ownership of full delivery cycle
+- **Growth areas:** depth in production ML systems, formal system design
+- **Thrives in:** agile product teams, greenfield building, measurable performance outcomes
 
 ### What Excites You
-<!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Building AI-powered agentic solutions that drive innovation and efficiency
+- End-to-end ownership: architecture through deployment
 
 ### Target Sectors
-<!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+- Software product companies: ERP/POS and enterprise SaaS vendors
+- AI/LLM application teams hiring full-stack or AI engineers
+- Remote-first startups building AI-enhanced products
 
 ### Deal-breakers
-<!-- Hard constraints on job search -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+- No relocation required (Karachi-based; remote or Pakistan-based only)
+- Role must involve building/development, not pure maintenance or support
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)

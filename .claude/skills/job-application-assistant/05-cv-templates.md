@@ -115,12 +115,12 @@ When the role sits outside your home domain, **lead with the domain-transfer arg
 
 **Create 2-3 profile statement templates for your main role types:**
 
-<!-- SETUP: These are populated based on your background -->
-**For [YOUR_PRIMARY_ROLE_TYPE] roles:**
-> [YOUR_PROFILE_STATEMENT_TEMPLATE_1]
+<!-- Populated by /setup from Bilal Khan's CV -->
+**For Full-Stack / AI Application Engineer roles:**
+> Full-stack developer with ~3 years of experience building scalable, AI-enhanced web applications and enterprise systems (ERP, POS, travel platforms) in Python, Laravel, and the React/Next.js stack. Proven record of measurable performance gains - 40% database performance improvement, 35% faster response times - and of owning features from requirements through delivery in agile teams. Hands-on with computer-vision projects (facial-recognition attendance) and eager to bring agentic AI tooling, including Claude Code, into production product work.
 
-**For [YOUR_SECONDARY_ROLE_TYPE] roles:**
-> [YOUR_PROFILE_STATEMENT_TEMPLATE_2]
+**For Backend / Laravel Engineer roles:**
+> Backend-leaning full-stack engineer who has built and scaled Laravel systems serving thousands of users, with RESTful API integrations, AWS S3, RBAC security, and query-level performance tuning as daily practice. Comfortable across PHP, Python (Flask/FastAPI), and Node.js, with a track record of cutting issue-resolution time by 25% through close collaboration and code reviews. Seeking a product-team role where ownership, code quality, and measurable outcomes matter.
 
 Statements labeled *[Used for: <company>_<role>]* were extracted from archived application drafts by `/setup` Path A. They are **phrasing references, never fact sources**: when drafting from one, every factual claim still comes from `01-candidate-profile.md` - a past tailored draft does not vouch for its own accuracy.
 
