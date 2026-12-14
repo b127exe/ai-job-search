@@ -99,6 +99,8 @@ For every candidate:
 - Skip if the URL or company+title combo already exists in `seen_jobs.json`
 - Skip if the company+role already appears in `job_search_tracker.csv`
 
+**Email extraction:** for every candidate whose description text was obtained (portal `detail` command, WebFetch, or the stored `description` field), run `python tools/email_extract.py` (stdin or `--file`) on that text and carry the result as the candidate's `emails` list (`[]` when none found). These surface in the Step 5 results table as the **Email** column and are what `/apply-email` later uses to send a direct application.
+
 ### Step 2.5: Mass-Posting Detection (within this run)
 
 A distribution pattern worth flagging to the user as a caution signal, not as an accusation against the employer - it describes how a listing is being distributed, not a verdict on whether the company is legitimate. It alone proves nothing is wrong (companies do legitimately hire the same role across several cities); flag it so the user can factor it in when deciding whether to invest time, don't downgrade fit or silently exclude the result because of it.
@@ -168,6 +170,8 @@ Scraper-based portal CLIs rot silently: when a portal changes its markup, the pa
 
 **Free pass (no extra requests).** For each enabled portal that ran in Step 1b:
 
+Entries tagged `portal: "indeed-browser"` come from the `/indeed` command, not from a portal CLI under `.agents/skills/` - there is no CLI to probe, so they are **exempt from the yield-history probe below**, and the health check never attributes them to a portal skill.
+
 - **Degraded scan:** inspect the results it returned this run. Flags: `company` null or empty on every result, empty titles, undecoded entities (`&amp;`) or HTML fragments in titles, URLs that do not point at the portal. Any of these means the parser is half-working and `/scrape` is silently collecting junk.
 - **Yield history:** if the portal returned zero results across all of this run's queries, check whether `seen_jobs.json` holds prior entries from it (via the `portal` field, or by matching URL domains for entries predating the field). A portal that produced jobs on earlier runs and produces nothing now is suspect - the same queries worked before.
 
@@ -199,9 +203,9 @@ skipped (disabled): <portal-name>, <portal-name>
 health: <portal-name> - degraded (company null on all 12 results); parsing anchors in .agents/skills/<portal-name>/url-reference.md
 health: <portal-name> - broken (0 results for the SKILL.md test query and a broader retry); parsing anchors in .agents/skills/<portal-name>/url-reference.md
 
-| # | Fit | Title | Company | Location | Deadline | URL |
-|---|-----|-------|---------|----------|----------|-----|
-| 1 | High | ... | ... | ... | ... | [Link](...) |
+| # | Fit | Title | Company | Location | Deadline | Email | URL |
+|---|-----|-------|---------|----------|----------|-------|-----|
+| 1 | High | ... | ... | ... | ... | apply@co.com or — | [Link](...) |
 
 If Step 2.5 flagged a mass-posting pattern, note it in the Title cell (e.g. "Frontend Developer (posted in 6 cities)") rather than burying it - it's a signal the user should see at a glance, not just in the detail highlights below.
 

@@ -11,9 +11,8 @@ The `site:` query templates below are the **WebSearch fallback** - for portals w
 ## Search Sites
 
 Primary:
-- **linkedin.com/jobs** - LinkedIn job listings (filter: Pakistan / Remote); covered by `linkedin-search` CLI
+- **pk.indeed.com / indeed.com (via `/indeed`, real-browser)** - Indeed is script-walled (403 + CAPTCHA), so `/indeed` drives your browser; this is the primary source now (LinkedIn CLI disabled 2026-12-14). WebSearch fallback: `site:indeed.com "full stack developer" Karachi`
 - **freehire.me** - country-agnostic aggregator, good remote coverage; covered by `freehire-search` CLI
-- **indeed.com** - WebSearch fallback for Pakistan and remote roles
 - **rozee.pk** - Pakistan's general job board (WebSearch fallback)
 
 Secondary (company career pages via Google):
@@ -28,7 +27,8 @@ Queries are grouped by priority. Each query should be combined with your locatio
 These match your strongest and most desired career direction.
 
 ```
-site:linkedin.com/jobs "Full Stack Developer" remote
+site:indeed.com/jobs "Full Stack Developer" Karachi
+site:indeed.com "Full Stack Developer" remote
 site:linkedin.com/jobs "Full Stack Engineer" Pakistan
 "Full Stack Developer" "Next.js" remote jobs
 site:indeed.com "full stack developer" AI remote
