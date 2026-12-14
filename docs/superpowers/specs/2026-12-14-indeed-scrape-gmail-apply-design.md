@@ -63,9 +63,21 @@ The job-application loop in this repo today: `/scrape` finds postings (LinkedIn,
 - **Config setup:** `/apply-email` Step 0 detects a missing `gmail_config.json`, offers to create it (asks for sender address + app password, writes the file with 600-ish discipline: never printed back), then runs `python tools/gmail_send.py --test` (sends a self-test email) before any real send. Setup instructions also added to `SETUP.md`.
 - **`gmail_send.py` interface:** `--test` | `--to <addr>` (repeatable) `--subject <s>` `--body-file <path>` `--attach <pdf>` (repeatable). Reads `gmail_config.json` relative to repo root. JSON success payload on stdout.
 
+## Builder-check round (2026-12-14) — decisions
+
+The reviewer's six questions resolved as follows (user picked Option 1 on Q1; the remaining five are builder-check calls, confirmed unopposed):
+
+1. **Pipeline survival for Indeed postings (user decision: Option 1).** `/indeed` persists the full posting text in two places: an additive `description` field in `seen_jobs.json`, and a per-posting file `documents/postings/<company>_<role>.md` (folder exists and is gitignored, matching `documents/README.md` conventions). `rank.md` and `apply.md` each gain one fallback rule: *if fetching the posting URL fails, use the stored description (`seen_jobs.json` → `documents/postings/` → ask the user to paste the text, in that order)*. Indeed jobs therefore flow through scrape → rank → apply as first-class entries. `rank.md` and `apply.md` are added to the builder's file list for exactly these fallback edits and nothing else.
+2. **Tracker row creation in `/apply-email`.** If no tracker row exists for the target, create one at send time in the live 5-column schema: `company, role, date (today), status=applied, notes="via /apply-email to <addr>"`. This keeps the primary new-user path (Indeed → send, never having run `/outcome`) unblocked; the schema matches what `/outcome` and `/scrape` Step 6 already write, so `/setup` calibration is unaffected.
+3. **Gmail account identity.** The sending account should be the same account the Gmail MCP connector reads for `/gmail-sync`; setup warns loudly when they differ (replies would land in an unsynced inbox) but does not block the send.
+4. **Email-extraction code home:** new `tools/email_extract.py` with `tests/test_email_extract.py` (repo uses `unittest`). Invoked by instructions in `job-scraper/SKILL.md` (for `/scrape` detail fetches) and by the `/indeed` flow; not embedded in `gmail_send.py`.
+5. **Runtime gate for `/indeed`:** Step 0 checks browse-tool availability first (mirrors `/gmail-sync`'s MCP prerequisite gate) and stops with setup instructions if missing; `SETUP.md` gains the extension-pairing note.
+6. **Indeed tag:** `portal: "indeed-browser"` on `/indeed` entries. `job-scraper/SKILL.md` notes that command-sourced entries are exempt from the health check's yield-history probe (there is no CLI to probe), so the heuristic never misattributes them.
+
 ## What's left to the builder
 
 - Discover Indeed's live DOM anchors during implementation (card selectors, pagination `&start=` param, detail description container) and record them in the command file the way `url-reference.md` records them for portal skills.
+- The two fallback-rule edits in `rank.md` and `apply.md` (builder-check decision 1) — minimal, additive, nothing else in those files changes.
 - The CAPTCHA/blocked handoff wording (hand the tab to the user via `handoff`, never solve it).
 - Exact email body wording (must obey `03-writing-style.md`: no em-dashes, no clichés, forward-looking, ~200 words).
 - Tests: `gmail_send.py` unit tests with a mocked SMTP connection (happy path, missing config, bad credentials → JSON error, attachment missing); email-extraction unit tests (junk filter, dedupe, plain-text posting).
