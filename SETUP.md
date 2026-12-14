@@ -320,6 +320,16 @@ Upstream keeps improving the methodology files your fork has personalized, so pl
 
 If `python tools/gmail_send.py --test` reports `config_missing`, re-check steps 3-4.
 
+## 10. Browser extension for /indeed
+
+`/indeed` searches Indeed through **your real browser** (Indeed blocks scripted requests), so it needs the browse extension connected to this session:
+
+1. Install/pair the browse extension with your agent runtime (the same extension that provides browser navigate/snapshot tools).
+2. Make sure Chrome (or your Chromium browser) is open — `/indeed` drives a real tab in it.
+3. Verify the tools are visible to the session; if they are not, restart the session after pairing.
+
+When `/indeed` hits a CAPTCHA, it hands the tab to you to solve — that's expected; the command never solves it itself.
+
 ## Troubleshooting
 
 ### "salary_data.json not found"
