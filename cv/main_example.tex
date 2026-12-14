@@ -26,8 +26,12 @@
     pdftitle={Bilal Khan - CV},
     pdfpagemode=FullScreen,
 }
-\usepackage[scale=0.80]{geometry}
+\usepackage[scale=0.90]{geometry}
 \usepackage{import}
+% Dense layout: this project's CVs fit on ONE page. Tight lists + wide text
+% block keep the information density high; overflow gets cut, not spread.
+\usepackage{enumitem}
+\setlist{itemsep=1pt, topsep=2pt, parsep=0pt}
 
 % personal data
 \name{Bilal}{Khan}
@@ -44,7 +48,7 @@
 %     PROFILE STATEMENT
 % ============================================================
 
-\vspace{6pt}
+\vspace{2pt}
 \small{Full-stack developer with ~3 years of experience building scalable, AI-enhanced web applications and enterprise systems (ERP, POS, travel platforms) in Python, Laravel, and the React/Next.js stack. Proven record of measurable performance gains - 40\% database performance improvement, 35\% faster response times - and of owning features from requirements through delivery in agile teams. Hands-on with computer-vision projects (facial-recognition attendance system).}
 
 % ============================================================
@@ -72,7 +76,7 @@
 % ============================================================
 
 \section{Professional Experience}
-\vspace{3pt}
+
 \begin{itemize}
 
 % --- Most Recent Role ---
@@ -83,7 +87,7 @@
     \item Developed responsive UIs with React/Next.js, led code reviews, and collaborated on requirements-to-implementation workflows
 \end{itemize}}}
 
-\vspace{3pt}
+
 
 % --- Previous Role ---
 \item{\cventry{Dec 2023--Jan 2025}{PHP Developer}{Winston Marriot Ltd.}{Remote}{}{\vspace{1pt}
@@ -93,7 +97,7 @@
     \item Collaborated in agile cross-functional teams across planning, development, testing, and delivery
 \end{itemize}}}
 
-\vspace{3pt}
+
 
 % --- Earlier Role ---
 \item{\cventry{Aug 2023--Nov 2023}{PHP Developer Intern}{Digiwised Solutions}{Karachi, Pakistan}{}{\vspace{1pt}
@@ -116,13 +120,13 @@
 Grade B (Credit). Frontend, backend, databases, software architecture, version control, agile, software testing.
 }}
 
-\vspace{3pt}
+
 
 \item{\cventry{2019--2021}{Intermediate in Computer Science}{(Pakistan)}{}{}{\vspace{1pt}
 Foundational coursework in computer science principles, programming fundamentals, and software development.
 }}
 
-\vspace{3pt}
+
 
 \item{\cventry{}{Matriculation in Computer Science (77\%, Grade A)}{Shaheen Academy}{}{}{}}
 
@@ -138,7 +142,7 @@ Foundational coursework in computer science principles, programming fundamentals
 
 \item{\textbf{Native ERP System} -- Full-featured ERP for finance, POS, and inventory built from a single Laravel codebase for web and native Windows apps, with offline operations and seamless cloud synchronization. \href{https://bilal-khan-sigma.vercel.app/work/native-erp-laravel}{Live demo}}
 
-\vspace{3pt}
+
 
 \item{\textbf{Presenz} -- Facial recognition-based student attendance system: biometric verification, attendance tracking, and student record management. \href{https://github.com/b127exe/Presenz}{GitHub}}
 
@@ -158,6 +162,7 @@ Foundational coursework in computer science principles, programming fundamentals
 %     REFERENCES
 % ============================================================
 
+\enlargethispage{4\baselineskip}
 \section{References}
 \vspace{1pt}
 \begin{itemize}

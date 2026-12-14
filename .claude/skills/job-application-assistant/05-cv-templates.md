@@ -20,7 +20,7 @@ All CVs use the moderncv LaTeX package with the "banking" style and "blue" color
 cd cv && lualatex -interaction=nonstopmode main_<company>_<role>.tex
 ```
 
-Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. Any page count other than 2 is a failure that must be fixed before presenting to the user.
+Expected output: `Output written on main_<company>_<role>.pdf (1 page, ...)`. The dense template (geometry scale 0.90 + `enumitem` tight lists + `\enlargethispage` rescue before References) keeps typical content on one page. Any page count other than 1 is a failure that must be fixed before presenting to the user - cut content with relevance-weighted cutting, never let it spill to page 2.
 
 ## Document Structure
 
@@ -202,7 +202,7 @@ Wherever the CV names a verifiable artifact - a public project, a hackathon entr
 After writing the CV and before presenting to the user, always compile and visually inspect the PDF. Iterate until the layout is clean. Workflow:
 
 1. Run `lualatex -interaction=nonstopmode main_<company>_<role>.tex`
-2. Check the output page count: must be exactly 2
+2. Check the output page count: must be exactly 1
 3. Read the PDF via the Read tool and visually inspect both pages
 4. Check for **orphaned entries**: a `\cventry` title line must never sit alone at the bottom of page 1 with its bullets on page 2
 
@@ -246,18 +246,17 @@ What to check in the extraction:
 
 ## Page Budget - Hard 2-Page Limit
 
-The CV **must** fit on exactly 2 pages when compiled. Use these content limits as a guide:
+The CV **must** fit on exactly 1 page when compiled (this project's dense layout: scale 0.90, `enumitem` tight lists). Use these content limits as a guide - the budgets are sized for ONE page, so when in doubt cut:
 
 | Section | Max budget |
 |---------|-----------|
 | Profile statement | 3-4 lines |
-| Skills | 5 items, each 1-2 lines |
-| Most recent role | 4-5 bullets |
+| Skills | 5 items, 1 line each |
+| Most recent role | 3-4 bullets |
 | Previous role | 2-3 bullets |
 | Older roles | 2 bullets (1 line each) |
-| Education | 2-3 entries |
-| Publications | 2-3 entries |
-| Awards | 3 entries, single line each |
+| Education | 2 entries, 1 description line each |
+| Projects | 2 entries, 1-2 lines each |
 | References | "Available upon request." (single line) |
 
 **If in doubt, cut rather than squeeze.** Reducing `\vspace` or geometry scale to force-fit content makes the CV look cramped.
@@ -287,7 +286,7 @@ Cut the lowest-total-score line first, regardless of which section it sits in.
 
 - Do not mechanically cut from the bottom of a static section list without checking relevance. "Cut the oldest role first" is wrong if that role is literally about the skill the posting asks for.
 - Do not cut the one concrete example the cover letter leans on. Relevance is measured against the cover letter you wrote, not just the job posting — interviewers will have read both.
-- Do not cut to fit if the fit is borderline (2.02 pages). Prefer `\enlargethispage{2-3\baselineskip}` on a late section for near-misses; reserve content cuts for genuine overflow (content on page 3 that is more than a single trailing section).
+- Do not cut to fit when a near-miss can be absorbed: the template already carries `\enlargethispage{4\baselineskip}` before References; add the same for another late section before cutting real content. Reserve content cuts for genuine overflow.
 
 ## Recommended Section Order
 
