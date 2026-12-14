@@ -299,6 +299,27 @@ Upstream keeps improving the methodology files your fork has personalized, so pl
    It compares the `framework_version` markers in your framework files against upstream and lists exactly which methodology files changed, with the diff command for each.
 3. **Merge normally.** `git merge upstream/master` (or `git pull`) three-way-merges upstream's edits around your personalization; because methodology edits rarely touch the lines `/setup` filled in, most updates land cleanly. A conflict in a personalized file is a *feature*, not a failure — it means upstream changed methodology in a section you customized, and the version marker plus its changelog commit tell you why. Resolve by keeping your data and adopting the methodology change around it.
 
+## 9. Optional: Gmail application sending
+
+`/apply-email` sends your compiled CV + cover letter to a posting's email address through your own Gmail account, using a one-time app-password setup (sending is always approval-gated: the full draft is shown before anything is sent).
+
+1. **Enable 2-Step Verification** on your Google account (required for app passwords): myaccount.google.com → Security → 2-Step Verification.
+2. **Create an app password:** go to myaccount.google.com/apppasswords (with 2FA on, this page is available), create one labeled e.g. "ai-job-search", and copy the 16-character password.
+3. **Create the config file** at the repo root:
+   ```powershell
+   Copy-Item gmail_config.example.json gmail_config.json
+   ```
+   Then edit `gmail_config.json` and put your Gmail address and the app password in it. This file is gitignored and never committed; never paste the password into chat or commands.
+4. **Send yourself a test:**
+   ```bash
+   python tools/gmail_send.py --test
+   ```
+   Expected: `{"status": "sent", ...}` on stdout and a test email arriving in your inbox.
+
+**Same-account warning:** use the *same* Gmail address here as the account connected to the Gmail MCP connector that `/gmail-sync` reads. If they differ, employer replies land in an inbox nothing syncs, and your application status tracking silently stops working. `/apply-email` warns at setup if they differ, but it cannot detect the mismatch on its own.
+
+If `python tools/gmail_send.py --test` reports `config_missing`, re-check steps 3-4.
+
 ## Troubleshooting
 
 ### "salary_data.json not found"
