@@ -12,6 +12,7 @@ The `site:` query templates below are the **WebSearch fallback** - for portals w
 
 Primary:
 - **pk.indeed.com / indeed.com (via `/indeed`, real-browser)** - Indeed is script-walled (403 + CAPTCHA), so `/indeed` drives your browser; this is the primary source now (LinkedIn CLI disabled 2026-12-14). WebSearch fallback: `site:indeed.com "full stack developer" Karachi`
+- **LinkedIn content search (via `/linkedin-posts`, real-browser)** - hiring *posts* from recruiters (often with email/phone in the post text), separate from the disabled LinkedIn jobs CLI; wired into `/pipeline` as the `linkedin-posts` platform
 - **freehire.me** - country-agnostic aggregator, good remote coverage; covered by `freehire-search` CLI
 - **rozee.pk** - Pakistan's general job board (WebSearch fallback)
 

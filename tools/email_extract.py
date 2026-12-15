@@ -1,8 +1,8 @@
-"""Extract email addresses from free text (job postings, descriptions).
+"""Extract email addresses and phone numbers from free text (job postings, posts).
 
 CLI contract (portal-CLI style):
   python tools/email_extract.py [--file <path>]   # stdin when --file absent
-  success -> {"emails": [...]} on stdout, exit 0
+  success -> {"emails": [...], "phones": [...]} on stdout, exit 0
   failure -> {"error": "...", "code": "..."} on stderr, exit 1
 """
 
@@ -11,6 +11,17 @@ import re
 import sys
 
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]{2,}", re.IGNORECASE)
+
+# Three shapes seen in hiring posts: international (+92 300 1234567),
+# local mobile/landline (0300-1234567), and NANP ((415) 555-1234).
+# Lookbehind/lookahead keep numbers glued to words, URLs, and dates out.
+PHONE_RE = re.compile(
+    r"(?<![\w@./])("
+    r"\+\d[\d\s().-]{7,14}\d"
+    r"|0\d{2,4}[\s.-]?\d{6,8}"
+    r"|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}"
+    r")(?![\w@./])"
+)
 
 JUNK_DOMAINS = {
     "example.com",
@@ -53,6 +64,29 @@ def extract_emails(text: str) -> list[str]:
     return results
 
 
+def extract_phones(text: str) -> list[str]:
+    """Return unique phone numbers found in text, in first-seen order.
+
+    Dedupes on the digit string, so the same number spelled "+92 300 1234567"
+    and "+92-300-1234567" collapses to one entry. Filters digit runs that are
+    all the same digit and out-of-range lengths.
+    """
+    seen: set[str] = set()
+    results: list[str] = []
+    for match in PHONE_RE.findall(text):
+        raw = match.strip().rstrip(".,;:")
+        digits = re.sub(r"\D", "", raw)
+        if not 10 <= len(digits) <= 15:
+            continue
+        if len(set(digits)) == 1:
+            continue
+        if digits in seen:
+            continue
+        seen.add(digits)
+        results.append(raw)
+    return results
+
+
 def main(argv: list[str] | None = None, stdin=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     stdin = sys.stdin if stdin is None else stdin
@@ -87,7 +121,7 @@ def main(argv: list[str] | None = None, stdin=None) -> int:
     if text is None:
         text = stdin.read()
 
-    print(json.dumps({"emails": extract_emails(text)}))
+    print(json.dumps({"emails": extract_emails(text), "phones": extract_phones(text)}))
     return 0
 
 

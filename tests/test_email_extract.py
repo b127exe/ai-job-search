@@ -7,7 +7,7 @@ import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
-from tools.email_extract import extract_emails, main
+from tools.email_extract import extract_emails, extract_phones, main
 
 
 class ExtractEmailsTests(unittest.TestCase):
@@ -37,6 +37,39 @@ class ExtractEmailsTests(unittest.TestCase):
         self.assertEqual(extract_emails("Write to jobs@acme.pk."), ["jobs@acme.pk"])
 
 
+class ExtractPhonesTests(unittest.TestCase):
+    def test_extracts_pakistani_mobile(self):
+        self.assertEqual(
+            extract_phones("WhatsApp 0300-1234567 or +92 321 9876543"),
+            ["0300-1234567", "+92 321 9876543"],
+        )
+
+    def test_extracts_nanp_format(self):
+        self.assertEqual(extract_phones("Call (415) 555-1234 today"), ["(415) 555-1234"])
+
+    def test_ignores_dates_and_short_runs(self):
+        text = "posted 2026-12-14 deadline 1500000 call 12345"
+        self.assertEqual(extract_phones(text), [])
+
+    def test_ignores_all_same_digit_runs(self):
+        self.assertEqual(extract_phones("dial 000000000000"), [])
+
+    def test_dedupes_by_digits(self):
+        self.assertEqual(
+            extract_phones("reach +92 300 1234567 then +92-300-1234567"),
+            ["+92 300 1234567"],
+        )
+
+    def test_returns_empty_list_for_no_match(self):
+        self.assertEqual(extract_phones("no numbers here"), [])
+
+    def test_ignores_numbers_inside_urls_and_words(self):
+        self.assertEqual(
+            extract_phones("see https://x.com/1234567890 and id1234567890x"),
+            [],
+        )
+
+
 class CliTests(unittest.TestCase):
     def test_cli_reads_file_and_prints_json(self):
         with tempfile.NamedTemporaryFile(
@@ -48,7 +81,10 @@ class CliTests(unittest.TestCase):
         with redirect_stdout(out), redirect_stderr(err):
             code = main(["--file", path])
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out.getvalue()), {"emails": ["hr@bigco.com"]})
+        self.assertEqual(
+            json.loads(out.getvalue()),
+            {"emails": ["hr@bigco.com"], "phones": []},
+        )
         self.assertEqual(err.getvalue(), "")
         Path(path).unlink()
 
@@ -57,7 +93,10 @@ class CliTests(unittest.TestCase):
         with redirect_stdout(out):
             code = main([], stdin=io.StringIO("mail apply@site.org thanks"))
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out.getvalue()), {"emails": ["apply@site.org"]})
+        self.assertEqual(
+            json.loads(out.getvalue()),
+            {"emails": ["apply@site.org"], "phones": []},
+        )
 
     def test_cli_unreadable_file_errors_json(self):
         err = io.StringIO()
